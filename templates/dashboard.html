@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Records Explorer</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="header-left">
+        <img src="/static/img/ISU LOGO.png" alt="Logo" class="logo" />
+        <span class="header-title">DigitAS</span>
+      </div>
+      <div class="header-right">
+        <button id="menu-btn" class="menu-btn">☰</button>
+      </div>
+    </header>
+
+    <div id="navigation-overlay"></div>
+
+    <nav id="navigation" class="navigation">
+      <div class="navigation-header">
+        <button class="navigation-profile-btn">
+          <div class="navigation-avatar" id="avatar"></div>
+          <div class="navigation-user">
+            <div class="navigation-name" id="username"> {{user.username}} </div>
+            <div class="navigation-email"> {{user.email}} </div>
+          </div>
+        </button>
+        <button class="close-navigation" id="close-navigation">&times;</button>
+      </div>
+
+      <div class="navigation-list">
+        <div class="navigation-section-title">Account</div>
+        <hr>
+        <a href="/changeprofile" class="navigation-item button-style">
+            Update Profile
+        </a>
+        <button class="navigation-item logout" id="nav-logout" onclick="logoutUser()">Logout</button>
+
+        
+      </div>
+    </nav>
+
+    <div class="app">
+      <!-- Top toolbar + breadcrumb -->
+      <div class="topbar">
+        <div class="toolbar-left">
+          <button id="back-btn" class="btn back-btn" title="Go Back">
+            ← Back
+          </button>
+          <div class="btn" id="btn-new">＋ New</div>
+          <div class="btn" id="btn-upload">⇪ Upload</div>
+
+          <!-- Upload Modal -->
+          <div id="upload-modal" class="modal">
+            <div class="modal-content">
+              <span class="close-btn upload-close">&times;</span>
+              <h3>Upload File</h3>
+              <input type="file" id="upload-file-input" accept=".pdf,.jpg,.jpeg,.png" />
+              <div style="margin-top:8px">
+                <label><input type="checkbox" id="upload-scan-checkbox" /> Send to sorter (scan)</label>
+              </div>
+              <div style="margin-top:12px">
+                <button id="upload-confirm" class="btn">Upload</button>
+                <button id="upload-cancel" class="btn cancel">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- New Folder Modal -->
+          <div id="new-folder-modal" class="modal">
+            <div class="modal-content">
+              <span class="close-btn">&times;</span>
+              <h3>Create New Folder</h3>
+              <input
+                type="text"
+                id="new-folder-name"
+                placeholder="Enter folder name"
+              />
+              <button id="create-folder-confirm" class="btn">Create</button>
+            </div>
+          </div>
+
+          <!-- Rename Folder Modal -->
+          <div id="rename-folder-modal" class="modal">
+            <div class="modal-content">
+              <span class="close-btn">&times;</span>
+              <h3
+                style="
+                  margin-bottom: 12px;
+                  color: var(--primary-dark);
+                  font-size: 1.2rem;
+                "
+              >
+                Rename Folder
+              </h3>
+
+              <label
+                for="old-folder-name"
+                style="font-size: 12px; color: var(--muted)"
+                >Current Name</label
+              >
+              <input
+                type="text"
+                id="old-folder-name"
+                disabled
+                style="
+                  background: #f0f0f0;
+                  color: var(--muted);
+                  cursor: not-allowed;
+                "
+              />
+
+              <label
+                for="rename-new-folder-name"
+                style="font-size: 12px; color: var(--muted); margin-top: 10px"
+                >New Name</label
+              >
+              <input
+                type="text"
+                id="rename-new-folder-name"
+                placeholder="Enter new folder name"
+              />
+
+              <button
+                id="rename-folder-confirm"
+                class="btn"
+                style="margin-top: 16px"
+              >
+                Rename
+              </button>
+            </div>
+          </div>
+
+          <!-- Delete Confirmation Modal -->
+          <div id="delete-confirm-modal" class="modal">
+            <div class="modal-content">
+              <span class="close-btn">&times;</span>
+              <h3>Confirm Delete</h3>
+              <p>
+                Are you sure you want to delete this item? This action cannot be
+                undone.
+              </p>
+              <div class="btn-group">
+                <button id="delete-cancel-btn" class="btn cancel">
+                  Cancel
+                </button>
+                <button id="delete-confirm-btn" class="btn confirm">
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Move File Modal -->
+          <div id="move-modal" class="modal">
+            <div class="modal-content">
+              <span class="close-btn move-close">&times;</span>
+              <h3>Move To...</h3>
+              <select
+                id="move-folder-select"
+                style="width: 100%; padding: 8px; margin-top: 10px"
+              ></select>
+              <button id="move-confirm" class="btn" style="margin-top: 15px">
+                Move
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="breadcrumb" id="breadcrumb"></div>
+
+        <div class="view-controls">
+          <button id="view-toggle" class="btn" title="Toggle grid/list">
+            ⧉
+          </button>
+        </div>
+      </div>
+
+      <!-- Main area with sidebar and content -->
+      <div class="main">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-header">
+            <strong>Folders</strong>
+            <small class="muted">Root</small>
+          </div>
+
+          <div id="folders-grid" class="nav-list"></div>
+
+          <div style="margin-top: 8px; font-size: 12px; color: var(--muted)">
+            Tip: click folders to open
+          </div>
+        </aside>
+
+        <main class="content">
+          <div class="view-toolbar"></div>
+          <div class="files-area" id="files-grid" tabindex="0"></div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast-container"></div>
+
+    <!-- Dashboard JS -->
+    <script src="/static/js/dashboard.js"></script>
+    <script src="../static/js/script.js"></script>
+    <script>
+      window.currentFolder = "{{ current_folder }}";
+    </script>
+  </body>
+</html>

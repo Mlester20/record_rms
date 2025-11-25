@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summary Statistics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Summary Statistics</h1>
+    </header>
+
+    <main>
+        <div class="cards-row">
+            <div class="card"><h3>Total Documents</h3><p>120</p></div>
+            <div class="card"><h3>Internal</h3><p>40</p></div>
+            <div class="card"><h3>External</h3><p>30</p></div>
+            <div class="card"><h3>Staff</h3><p>25</p></div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="{{ url_for('dashboard_page') }}">
+                <button style="padding: 10px 20px; font-size: 16px; cursor: pointer;">View Dashboard</button>
+            </a>
+        </div>
+    </main>
+</body>
+</html>

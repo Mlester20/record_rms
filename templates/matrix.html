@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Matrix Dashboard</title>
+    <link rel="stylesheet" href="matrix.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="dashboard">
+      <h1>System Matrix Dashboard</h1>
+
+      <div class="metrics-cards">
+        <div class="card">
+          <div class="card-title">Sorted Files This Week</div>
+          <div class="card-value" id="sorted-week">0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Expired Files This Month</div>
+          <div class="card-value" id="expired-month">0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Daily Sorted Files</div>
+          <div class="card-value" id="sorted-daily">0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">User Visits</div>
+          <div class="card-value" id="user-visits">0</div>
+        </div>
+      </div>
+
+      <div class="charts">
+        <canvas id="daily-sorted-chart"></canvas>
+        <canvas id="expired-month-chart"></canvas>
+      </div>
+    </div>
+    <div id="sortedWeek"></div>
+    <div id="expiredMonth"></div>
+    <div id="sortedToday"></div>
+    <div id="userVisits"></div>
+
+    <canvas id="dailyChart"></canvas>
+    <canvas id="expiredChart"></canvas>
+
+    <!-- Load Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/matrix.js"></script>
+
+    <script src="matrix.js"></script>
+  </body>
+</html>

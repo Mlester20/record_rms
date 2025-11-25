@@ -1,0 +1,1 @@
+client = OpenAI(api_key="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")
